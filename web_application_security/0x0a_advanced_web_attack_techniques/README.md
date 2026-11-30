@@ -21,4 +21,5 @@
 ## [Task 1. Holberton Notes App - SSTI Exploitation Challenge](./task1.md)
 ## [Task 2. XSS vulnerability](./task2.md)
 ## [Task 3. Bypass Registration and Purchase a Course](./task3.md)
+## [Task 4. PHP Deserialization Vulnerability - Upload Exploit](./task4.md)
 
