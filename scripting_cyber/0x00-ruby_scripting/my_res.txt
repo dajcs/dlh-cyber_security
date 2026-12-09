@@ -1,8 +1,18 @@
-Response status: 200 OK
+Response status: 201 Created
 Response body:
 {
-  "userId": 1,
-  "id": 1,
-  "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
-  "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+  "title": "Try to Post",
+  "body": "Okay that's good",
+  "userId": 11,
+  "id": 101
+}
+
+
+Response status: 201 Created
+Response body:
+{
+  "title": "Try to Post",
+  "body": "Okay that's good",
+  "userId": 11,
+  "id": 101
 }
