@@ -8,5 +8,5 @@ def get_request(url)
   response = Net::HTTP.get_response(uri)
 
   puts "Response status: #{response.code} #{response.message}"
-  puts "Response body: #{response.body}"
+  puts "Response body: \n#{response.body}"
 end
