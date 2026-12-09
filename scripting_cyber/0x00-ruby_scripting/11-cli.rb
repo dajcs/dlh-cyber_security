@@ -4,25 +4,12 @@ require 'optparse'
 
 TASKS_FILE = 'tasks.txt'
 
-# load_tasks - reads the list of tasks from the tasks file
-#
-# Return: an array of task strings
-def load_tasks
-  File.exist?(TASKS_FILE) ? File.readlines(TASKS_FILE).map(&:chomp) : []
-end
-
-# save_tasks - writes the list of tasks back to the tasks file
-# @tasks: array of task strings to persist
-def save_tasks(tasks)
-  File.write(TASKS_FILE, tasks.map { |task| "#{task}\n" }.join)
-end
-
 options = {}
 
 parser = OptionParser.new do |opts|
   opts.banner = 'Usage: cli.rb [options]'
 
-  opts.on('-a', '--add TASK', 'Add a new task') do |task|
+  opts.on('-a TASK', '--add TASK', 'Add a new task') do |task|
     options[:add] = task
   end
 
@@ -30,7 +17,7 @@ parser = OptionParser.new do |opts|
     options[:list] = true
   end
 
-  opts.on('-r', '--remove INDEX', Integer, 'Remove a task by index') do |index|
+  opts.on('-r INDEX', '--remove INDEX', Integer, 'Remove a task by index') do |index|
     options[:remove] = index
   end
 
@@ -40,26 +27,45 @@ parser = OptionParser.new do |opts|
   end
 end
 
-parser.parse!
-
-tasks = load_tasks
+begin
+  parser.parse!
+rescue OptionParser::ParseError => e
+  puts e.message
+  puts parser
+  exit 1
+end
 
 if options[:add]
-  tasks << options[:add]
-  save_tasks(tasks)
+  File.open(TASKS_FILE, 'a') do |file|
+    file.puts options[:add]
+  end
+
   puts "Task '#{options[:add]}' added."
+
 elsif options[:list]
   puts 'Tasks:'
-  tasks.each_with_index { |task, index| puts "#{index + 1}. #{task}" }
-elsif options[:remove]
-  index = options[:remove] - 1
-  if index >= 0 && index < tasks.length
-    removed = tasks.delete_at(index)
-    save_tasks(tasks)
-    puts "Task '#{removed}' removed."
-  else
-    puts 'Invalid task index.'
+
+  if File.exist?(TASKS_FILE)
+    tasks = File.readlines(TASKS_FILE, chomp: true)
+
+    tasks.each_with_index do |task, index|
+      puts "#{index + 1}. #{task}"
+    end
   end
-else
-  puts parser
+
+elsif options[:remove]
+  index = options[:remove]
+
+  if File.exist?(TASKS_FILE)
+    tasks = File.readlines(TASKS_FILE, chomp: true)
+
+    if index >= 1 && index <= tasks.length
+      removed_task = tasks.delete_at(index - 1)
+
+      File.write(TASKS_FILE, tasks.join("\n"))
+      File.open(TASKS_FILE, 'a') { |file| file.write("\n") } unless tasks.empty?
+
+      puts "Task '#{removed_task}' removed."
+    end
+  end
 end
